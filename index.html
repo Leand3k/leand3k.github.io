@@ -1,672 +1,170 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Leandro Toledano | Senior Backend Engineer</title>
-  <meta name="description" content="Leandro Toledano — Senior Backend Engineer. Java, Quarkus, Kafka, digital banking systems." />
-  
-  <!-- TailwindCSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Google Fonts - Premium typography -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Leandro Toledano, Senior Backend Engineer in Santo Domingo. Java, Quarkus, Kafka, digital payments, and event-driven banking systems.">
+  <meta name="theme-color" content="#162db9">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Leandro Toledano | Senior Backend Engineer">
+  <meta property="og:description" content="Production backend engineering for digital banking, payments, and event-driven systems.">
+  <link rel="canonical" href="https://leand3k.github.io/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- Font Awesome for icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
-  <style>
-    :root {
-      --bg-deep: #0a0a0b;
-      --glass-surface: rgba(255, 255, 255, 0.06);
-      --glass-border: rgba(255, 255, 255, 0.12);
-      --accent-primary: #2997ff;
-      --accent-glow: rgba(41, 151, 255, 0.3);
-      --text-primary: #ffffff;
-      --text-secondary: rgba(255, 255, 255, 0.6);
-    }
-
-    body {
-      margin: 0;
-      padding: 0;
-      font-family: var(--font-display);
-      background-color: #0a0a0b !important;
-      color: var(--text-primary);
-      overflow-x: hidden;
-      position: relative;
-      min-height: 100vh;
-    }
-
-    .ambient-orb {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(120px);
-      opacity: 0.4;
-      pointer-events: none;
-      animation: floatOrb 20s ease-in-out infinite;
-    }
-
-    .orb-1 {
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(41, 151, 255, 0.3) 0%, transparent 70%);
-      top: -200px;
-      right: -200px;
-    }
-
-    .orb-2 {
-      width: 500px;
-      height: 500px;
-      background: radial-gradient(circle, rgba(118, 75, 162, 0.25) 0%, transparent 70%);
-      bottom: -150px;
-      left: -150px;
-      animation-delay: -10s;
-    }
-
-    .orb-3 {
-      width: 400px;
-      height: 400px;
-      background: radial-gradient(circle, rgba(236, 72, 153, 0.15) 0%, transparent 60%);
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      animation-delay: -5s;
-    }
-
-    @keyframes floatOrb {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      25% { transform: translate(30px, -30px) scale(1.05); }
-      50% { transform: translate(-20px, 20px) scale(0.98); }
-      75% { transform: translate(15px, 25px) scale(1.02); }
-    }
-
-    .glass-surface {
-      background: var(--glass-surface);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border: 1px solid var(--glass-border);
-    }
-
-    .glass-card {
-      background: linear-gradient(
-        145deg,
-        rgba(28, 28, 30, 0.6) 0%,
-        rgba(20, 20, 22, 0.8) 100%
-      );
-      backdrop-filter: blur(40px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-    }
-
-    .glass-card:hover {
-      transform: translateY(-8px) scale(1.02);
-      border-color: rgba(41, 151, 255, 0.4);
-    }
-
-    .text-glow {
-      text-shadow: 
-        0 0 20px rgba(41, 151, 255, 0.3),
-        0 0 40px rgba(41, 151, 255, 0.15);
-    }
-
-    .text-gradient {
-      background: linear-gradient(
-        135deg,
-        #ffffff 0%,
-        #a5b4fc 30%,
-        var(--accent-primary) 60%,
-        #c084fc 100%
-      );
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .particle {
-      position: fixed;
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      pointer-events: none;
-      opacity: 0.3;
-      animation: particleFloat 15s ease-in-out infinite;
-    }
-
-    .particle:nth-child(odd) {
-      animation-delay: -5s;
-    }
-
-    @keyframes particleFloat {
-      0%, 100% { transform: translateY(0) translateX(0); opacity: 0.2; }
-      25% { transform: translateY(-50px) translateX(30px); opacity: 0.6; }
-      50% { transform: translateY(-80px) translateX(-20px); opacity: 0.4; }
-      75% { transform: translateY(-30px) translateX(40px); opacity: 0.7; }
-    }
-
-    .reveal-up {
-      opacity: 0;
-      transform: translateY(60px);
-      transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
-    }
-
-    .reveal-up.active {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .nav-link-enter {
-      transform: translateX(-20px);
-      opacity: 0;
-      transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-    }
-
-    .nav-link-enter.active {
-      transform: translateX(0);
-      opacity: 1;
-    }
-
-    .btn-glow-primary {
-      position: relative;
-      transition: all 0.3s ease;
-      border: 1px solid rgba(41, 151, 255, 0.3);
-    }
-
-    .btn-glow-primary:hover {
-      transform: translateY(-2px);
-      border-color: white;
-      box-shadow: 0 8px 25px rgba(41, 151, 255, 0.2);
-    }
-
-    .timeline-item {
-      position: relative;
-      padding-left: 48px;
-      margin-bottom: 24px;
-    }
-
-    .timeline-item::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 8px;
-      width: 16px;
-      height: 16px;
-      background: var(--accent-primary);
-      border-radius: 50%;
-      transform: translateX(-24px);
-      box-shadow: 
-        0 0 0 4px rgba(41, 151, 255, 0.1),
-        0 0 30px rgba(41, 151, 255, 0.3);
-      animation: pulseGlow 2s ease-in-out infinite;
-    }
-
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 0 4px rgba(41, 151, 255, 0.1), 0 0 30px rgba(41, 151, 255, 0.2); }
-      50% { box-shadow: 0 0 0 6px rgba(41, 151, 255, 0.15), 0 0 50px rgba(41, 151, 255, 0.35); }
-    }
-
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: var(--bg-deep); }
-    ::-webkit-scrollbar-thumb { background: var(--glass-border); border-radius: 10px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(41, 151, 255, 0.3); }
-
-    .section-separator {
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 14px;
-      color: var(--text-secondary);
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-    }
-
-    .section-separator::before,
-    .section-separator::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--glass-border), transparent);
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="portfolio.js" defer></script>
+  <title>Leandro Toledano | Senior Backend Engineer</title>
 </head>
-<body>
-  <!-- Ambient background orbs -->
-  <div class="ambient-orb orb-1"></div>
-  <div class="ambient-orb orb-2"></div>
-  <div class="ambient-orb orb-3"></div>
-  
-  <!-- Particles -->
-  <script>
-    const particleColors = ['#2997ff', '#c084fc', '#f472b6', '#a5b4fc'];
-    for (let i = 0; i < 20; i++) {
-      const particle = document.createElement('div');
-      particle.className = 'particle';
-      particle.style.left = Math.random() * 100 + 'vw';
-      particle.style.top = Math.random() * 100 + 'vh';
-      particle.style.animationDuration = (15 + Math.random() * 10) + 's';
-      particle.style.animationDelay = (-Math.random() * 20) + 's';
-      particle.style.background = particleColors[Math.floor(Math.random() * particleColors.length)];
-      document.body.appendChild(particle);
-    }
-  </script>
-
-  <!-- Navigation -->
-  <header class="fixed top-0 left-0 right-0 z-50 glass-surface border-t-0">
-    <div class="container mx-auto px-6 max-w-7xl">
-      <div class="flex items-center justify-between h-16">
-        <a href="#" class="text-xl font-semibold text-white flex items-center gap-3 group">
-          <span class="w-3 h-3 rounded-full bg-gradient-to-r from-blue-400 to-purple-500 animate-pulse group-hover:scale-125 transition-transform"></span>
-          LT / Backend
-        </a>
-        <nav class="hidden md:flex items-center gap-1">
-          <a href="#experience" class="nav-link-enter active px-4 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-all duration-300">Experience</a>
-          <a href="#projects" class="nav-link-enter active px-4 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-all duration-300 delay-100">Projects</a>
-          <a href="#stack" class="nav-link-enter active px-4 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-all duration-300 delay-200">Stack</a>
-          <a href="#contact" class="nav-link-enter active px-4 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-all duration-300 delay-300">Contact</a>
-        </nav>
-      </div>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="site-header wrap">
+      <a class="wordmark" href="#top">Leandro Toledano</a>
+      <nav aria-label="Main navigation">
+        <a href="#projects">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#stack">Stack</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
-    <div class="container mx-auto px-6 max-w-5xl text-center z-10">
-      <div class="reveal-up active mb-8 inline-flex items-center gap-3 glass-surface rounded-full px-4 py-2 text-xs font-mono">
-        <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-blue-500/20 animate-pulse"></span>
-        📍 Santo Domingo, DO
-        <span class="w-1 h-1 rounded-full bg-white/30"></span>
-        GMT-4
-        <span class="w-1 h-1 rounded-full bg-white/30"></span>
-        <span class="text-blue-400">Open to remote</span>
+  <main id="main">
+    <section class="hero" aria-labelledby="name">
+      <div class="hero-art" aria-hidden="true"><canvas id="network"></canvas></div>
+      <div class="wrap hero-inner">
+        <h1 id="name">Leandro Toledano</h1>
+        <p class="hero-role">Senior Backend Engineer</p>
+        <p class="hero-description">I build Java services for digital payments and event-driven banking systems.</p>
+        <a class="button" href="#projects">Explore the systems <span aria-hidden="true">&darr;</span></a>
+      </div>
+    </section>
+
+    <section id="projects" class="work wrap" aria-labelledby="work-title">
+      <div class="work-heading">
+        <h2 id="work-title">Banking systems</h2>
+        <p>Explore how data moves through three systems I worked on at Banco Popular Dominicano.</p>
       </div>
 
-      <h1 class="reveal-up active mb-6 text-5xl md:text-7xl font-bold leading-tight">
-        Backend rails for digital banking that
-        <span class="text-glow ml-3 text-gradient">cannot go down.</span>
-      </h1>
+      <article class="flow" aria-labelledby="flow-title">
+        <div class="flow-top" id="flow-controls" hidden>
+          <fieldset class="flow-switch">
+            <legend class="visually-hidden">Choose a banking flow</legend>
+            <label><input type="radio" name="flow" value="stream" checked><span>Transaction streaming</span></label>
+            <label><input type="radio" name="flow" value="card"><span>Digital debit cards</span></label>
+            <label><input type="radio" name="flow" value="ach"><span>Interbank payments</span></label>
+          </fieldset>
+          <button class="run" id="run-flow" type="button"><span class="play-symbol" aria-hidden="true"></span><span id="run-label">Replay flow</span></button>
+        </div>
+        <div class="flow-case">
+          <div>
+            <h3 id="flow-title">Transaction streaming for banking dashboards</h3>
+            <p id="flow-summary">I built a reactive change data capture pipeline that feeds a denormalized Oracle store for near real-time reporting.</p>
+          </div>
+          <p class="flow-outcome"><strong id="flow-metric">11M+</strong><span id="flow-caption">transaction records covered by financial dashboards</span></p>
+        </div>
+        <ol class="flow-track" aria-label="Stages in order">
+          <li><span class="connector" aria-hidden="true"></span><button type="button" disabled aria-pressed="true" aria-controls="flow-detail"><span class="stage-symbol" aria-hidden="true"></span><span class="stage-copy"><strong>Debezium</strong><span>Capture changes</span></span></button></li>
+          <li><span class="connector" aria-hidden="true"></span><button type="button" disabled aria-pressed="false" aria-controls="flow-detail"><span class="stage-symbol" aria-hidden="true"></span><span class="stage-copy"><strong>Apache Kafka</strong><span>Stream events</span></span></button></li>
+          <li><span class="connector" aria-hidden="true"></span><button type="button" disabled aria-pressed="false" aria-controls="flow-detail"><span class="stage-symbol" aria-hidden="true"></span><span class="stage-copy"><strong>Quarkus + Mutiny</strong><span>Process changes</span></span></button></li>
+          <li><span class="connector" aria-hidden="true"></span><button type="button" disabled aria-pressed="false" aria-controls="flow-detail"><span class="stage-symbol" aria-hidden="true"></span><span class="stage-copy"><strong>Oracle</strong><span>Serve dashboards</span></span></button></li>
+        </ol>
+        <div class="flow-detail" id="flow-detail">
+          <p><strong id="detail-title">Debezium</strong><span id="detail-text">Captures committed changes in the source database as events.</span></p>
+          <span class="flow-context">Simplified architecture</span>
+        </div>
+        <p id="flow-status" class="visually-hidden" role="status"></p>
+      </article>
 
-      <p class="reveal-up active mb-10 max-w-2xl mx-auto text-lg md:text-xl text-gray-400 leading-relaxed">
-        Senior Backend Engineer building reactive, event-driven microservices 
-        for digital banking — payment tokenization, change-data-capture pipelines, 
-        and secure integrations, in Java and Quarkus.
-      </p>
-
-      <div class="reveal-up active flex flex-wrap justify-center gap-4">
-        <a href="mailto:theleand3000@gmail.com" class="btn-glow-primary bg-gradient-to-r from-blue-500 to-purple-600 text-white font-medium px-8 py-3 rounded-full text-sm hover:border-white/30">
-          Email me
-        </a>
-        <a href="https://www.linkedin.com/in/leandro-toledano-4abb041bb" target="_blank" rel="noopener" class="glass-card px-8 py-3 rounded-full text-sm font-medium hover:border-white/30 flex items-center gap-2">
-          <i class="fab fa-linkedin mr-2 text-blue-400"></i> LinkedIn
-        </a>
-        <a href="https://github.com/Leand3k" target="_blank" rel="noopener" class="glass-card px-8 py-3 rounded-full text-sm font-medium hover:border-white/30 flex items-center gap-2">
-          @ GitHub
-        </a>
+      <div class="project-index">
+        <article>
+          <h3>Digital debit cards</h3>
+          <p>Built the bank's mobile debit card microservice from scratch. It handles card creation, provisioning, and state changes.</p>
+          <p class="technology">Java &middot; Quarkus &middot; OpenShift</p>
+        </article>
+        <article>
+          <h3>Click to Pay enrollment</h3>
+          <p>Built the Thales D1 enrollment pipeline with JWE encryption for card numbers, CSV/JSON batch processing, and RSA-authenticated SFTP.</p>
+          <p class="technology">Thales D1 &middot; JWE (ECDH-ES) &middot; SFTP</p>
+        </article>
+        <article>
+          <h3>Interbank payments and reconciliation</h3>
+          <p>Designed orchestration and reconciliation for GCS interbank payments. Automated the ACH compliance file for the 0.15% fee.</p>
+          <p class="technology">Apache Camel &middot; GCS &middot; ACH</p>
+        </article>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Summary Section -->
-  <section class="py-24 bg-gradient-to-b from-transparent to-black/50">
-    <div class="container mx-auto px-6 max-w-5xl">
-      <div class="section-separator mb-8">
-        <span>01</span>
-        <span>Summary</span>
-      </div>
-
-      <p class="reveal-up max-w-3xl text-xl text-gray-400 leading-relaxed mb-12">
-        Production metrics from current role — 57 microservices, 11M+ records streamed
-      </p>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="reveal-up delay-0 glass-card stat-card p-6 rounded-2xl">
-          <div class="text-3xl font-bold text-blue-400 mb-2">4+</div>
-          <div class="text-xs uppercase tracking-wider text-gray-400">Years in production backend</div>
-        </div>
-        
-        <div class="reveal-up delay-100 glass-card stat-card p-6 rounded-2xl">
-          <div class="text-3xl font-bold text-blue-400 mb-2">57</div>
-          <div class="text-xs uppercase tracking-wider text-gray-400">Microservices touched, current role</div>
-        </div>
-        
-        <div class="reveal-up delay-200 glass-card stat-card p-6 rounded-2xl">
-          <div class="text-3xl font-bold text-purple-400 mb-2">10M+</div>
-          <div class="text-xs uppercase tracking-wider text-gray-400">Transactions processed via GCS</div>
-        </div>
-        
-        <div class="reveal-up delay-300 glass-card stat-card p-6 rounded-2xl">
-          <div class="text-3xl font-bold text-purple-400 mb-2">3</div>
-          <div class="text-xs uppercase tracking-wider text-gray-400">Payment networks integrated</div>
-        </div>
-      </div>
-
-      <div class="reveal-up delay-500 glass-card border-t-4 border-blue-500 mt-6 p-6 rounded-2xl">
-        <div class="text-3xl font-bold text-blue-400 mb-1">0.15%</div>
-        <div class="text-sm uppercase tracking-wider text-gray-400">Per-transaction fee automated to SAP billing</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Experience Section -->
-  <section id="experience" class="py-24 relative">
-    <div class="container mx-auto px-6 max-w-5xl">
-      <div class="section-separator mb-12">
-        <span>02</span>
-        <span>Experience</span>
-      </div>
-
-      <div class="space-y-4">
-        <!-- Experience Item 1 -->
-        <div class="reveal-up delay-0 timeline-item">
-          <div class="flex flex-col md:flex-row md:items-center gap-2 mb-2">
-            <h3 class="text-xl font-semibold text-white">Senior Software Engineer</h3>
-            <span class="px-3 py-1 bg-blue-500/10 border border-blue-500/20 rounded-full text-xs text-blue-400 font-mono">Banco Popular Dominicano</span>
-          </div>
-          <div class="flex flex-col md:flex-row items-center gap-3 mb-3">
-            <span class="px-3 py-1 bg-purple-500/10 border border-purple-500/20 rounded-full text-xs text-purple-400 font-mono">JUN 2024 — PRESENT</span>
-          </div>
-          <p class="text-gray-400 leading-relaxed">
-            Built a digital debit card lifecycle microservice from scratch (Java, Quarkus, OpenShift). 
-            Delivered Apple Pay, PayPal, and Click to Pay integrations — tokenization, provisioning, and network compliance. 
-            Built the Click to Pay enrollment pipeline on Thales D1 with JWE-encrypted PAN handling (ECDH-ES, RFC 7516) over RSA-authenticated SFTP. 
-            Designed a Debezium/Kafka CDC pipeline on reactive Quarkus/Mutiny feeding a denormalized Oracle store for near real-time dashboards. 
-            Migrated blocking I/O to Hibernate Reactive + Mutiny with Semaphore-based concurrency, validated with JMH benchmarks. 
-            Led the interbank payments ecosystem on Apache Camel — batch orchestration, reconciliation, and the Java 21 / Jakarta / IBM MQ–AS400 modernization.
-          </p>
-        </div>
-
-        <!-- Experience Item 2 -->
-        <div class="reveal-up delay-100 timeline-item">
-          <div class="flex flex-col md:flex-row md:items-center gap-2 mb-2">
-            <h3 class="text-xl font-semibold text-white">Software Developer</h3>
-            <span class="px-3 py-1 bg-blue-500/10 border border-blue-500/20 rounded-full text-xs text-blue-400 font-mono">Grupo Ramos</span>
-          </div>
-          <div class="flex flex-col md:flex-row items-center gap-3 mb-3">
-            <span class="px-3 py-1 bg-purple-500/10 border border-purple-500/20 rounded-full text-xs text-purple-400 font-mono">SEP 2022 — JUN 2024</span>
-          </div>
-          <p class="text-gray-400 leading-relaxed">
-            Led the backend migration of the core backoffice system from a legacy PHP monolith to Node.js/Express.js with Sequelize. 
-            Maintained a retail personalization engine (Evergage) powering data-driven product recommendations.
-          </p>
-        </div>
-
-        <!-- Experience Item 3 -->
-        <div class="reveal-up delay-200 timeline-item">
-          <div class="flex flex-col md:flex-row md:items-center gap-2 mb-2">
-            <h3 class="text-xl font-semibold text-white">Junior Software Engineer</h3>
-            <span class="px-3 py-1 bg-blue-500/10 border border-blue-500/20 rounded-full text-xs text-blue-400 font-mono">Progressa Corporate Group</span>
-          </div>
-          <div class="flex flex-col md:flex-row items-center gap-3 mb-3">
-            <span class="px-3 py-1 bg-purple-500/10 border border-purple-500/20 rounded-full text-xs text-purple-400 font-mono">FEB 2022 — JUN 2022</span>
-          </div>
-          <p class="text-gray-400 leading-relaxed">
-            Built GCP-backed Python services for electronic invoicing via DGII e-CF. 
-            Developed custom Odoo modules to automate business processes.
-          </p>
+    <section id="experience" class="experience" aria-labelledby="experience-title">
+      <div class="wrap section-grid">
+        <h2 id="experience-title">Experience</h2>
+        <div class="experience-list">
+          <article>
+            <header class="job-heading">
+              <div><h3>Banco Popular Dominicano</h3><p>Senior Software Engineer</p></div>
+              <p class="period"><time datetime="2024-06">Jun 2024</time> to present</p>
+            </header>
+            <p>Contributed to 57 microservices across the bank’s digital banking platform, spanning payments, authentication, and data access.</p>
+            <ul>
+              <li>Delivered Apple Pay, PayPal, and Click to Pay integrations covering tokenization, provisioning callbacks, and payment network controls.</li>
+              <li>Built a BeyondTrust PAM library so services could pick up rotated credentials without restarting. Integrated the RSA Authentication Manager 8.5 SDK and resolved mTLS and Java module issues affecting secure WebLogic connectivity.</li>
+              <li>Migrated product and balance queries to non-blocking I/O with Hibernate Reactive and Mutiny. Used JMH to validate semaphore-based concurrency control.</li>
+              <li>Led modernization across Java 21, migration from javax to Jakarta, adoption of native SDKs in place of SOAP integrations, and IBM MQ connectivity with AS/400.</li>
+            </ul>
+          </article>
+          <article>
+            <header class="job-heading">
+              <div><h3>Grupo Ramos</h3><p>Software Developer</p></div>
+              <p class="period"><time datetime="2022-09">Sep 2022</time> to <time datetime="2024-06">Jun 2024</time></p>
+            </header>
+            <p>Led the core back-office migration from PHP to Node.js, Express, and Sequelize. Maintained the Evergage personalization engine and worked with React engineers to ship web and mobile features from API design through QA.</p>
+          </article>
+          <article>
+            <header class="job-heading">
+              <div><h3>Progressa Corporate Group</h3><p>Junior Software Engineer</p></div>
+              <p class="period"><time datetime="2022-02">Feb 2022</time> to <time datetime="2022-06">Jun 2022</time></p>
+            </header>
+            <p>Built Python services on Google Cloud for electronic invoicing through the Dominican tax authority’s DGII e-CF system. Developed Odoo modules to automate ERP workflows across departments.</p>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Projects Section -->
-  <section id="projects" class="py-24 bg-gradient-to-b from-transparent to-black/50">
-    <div class="container mx-auto px-6 max-w-5xl">
-      <div class="section-separator mb-12">
-        <span>03</span>
-        <span>Featured projects</span>
+    <section id="stack" class="wrap section-grid stack" aria-labelledby="stack-title">
+      <h2 id="stack-title">Technical stack</h2>
+      <dl class="stack-list">
+        <div><dt>Languages</dt><dd>Java, Python, JavaScript, SQL</dd></div>
+        <div><dt>Backend &amp; reactive</dt><dd>Quarkus, Spring Boot, Node.js, Express, Hibernate Reactive, Mutiny, JMH, REST APIs</dd></div>
+        <div><dt>Messaging &amp; integration</dt><dd>Apache Kafka, Debezium (CDC), IBM MQ, Apache Camel, JMS</dd></div>
+        <div><dt>Databases</dt><dd>PostgreSQL, Oracle, SQL Server, MongoDB, MariaDB</dd></div>
+        <div><dt>Cloud &amp; delivery</dt><dd>Google Cloud, OpenShift, Kubernetes, Docker, CI/CD, Git</dd></div>
+        <div><dt>Payments &amp; security</dt><dd>Payment tokenization, Thales D1, JWE, RSA Authentication Manager, BeyondTrust PAM, mTLS</dd></div>
+      </dl>
+    </section>
+
+    <section class="wrap section-grid education" aria-labelledby="education-title">
+      <h2 id="education-title">Education</h2>
+      <div>
+        <h3>B.S. in Software Engineering</h3>
+        <p>Instituto Tecnológico de Santo Domingo (INTEC) · 2018 to 2022 · GPA 3.6/4.0</p>
+        <h3>Developing Applications with Google Cloud</h3>
+        <p>Google certification</p>
       </div>
+    </section>
+  </main>
 
-      <p class="reveal-up mb-12 max-w-3xl text-gray-400 leading-relaxed">
-        Four projects implemented — tracing system flow and architecture patterns.
-      </p>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Project 1 -->
-        <div class="reveal-up delay-0 glass-card project-card p-8 rounded-2xl cursor-pointer group">
-          <div class="flex items-center justify-between mb-4">
-            <span class="px-3 py-1 bg-gray-700/50 rounded-full text-xs text-white font-mono">🎯 Built from scratch</span>
-            <i class="fas fa-chevron-right icon-animate text-gray-500 group-hover:text-blue-400 transition-colors"></i>
-          </div>
-          <h3 class="text-xl font-semibold mb-2 bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">Digital debit card lifecycle</h3>
-          <p class="text-gray-400 leading-relaxed mb-6">A microservice covering card creation, provisioning, and state management for the bank's mobile platform, built on Java, Quarkus, and OpenShift.</p>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 bg-gray-700/50 rounded-full text-xs font-mono">Card request</span>
-            <span class="text-gray-600">→</span>
-            <span class="px-3 py-1 bg-gray-700/50 rounded-full text-xs font-mono">Provisioning</span>
-            <span class="text-gray-600">→</span>
-            <span class="px-3 py-1 bg-gray-700/50 rounded-full text-xs font-mono">Activation</span>
-            <span class="text-gray-600">→</span>
-            <span class="px-3 py-1 bg-gray-700/50 rounded-full text-xs font-mono">Lifecycle state</span>
-          </div>
-        </div>
-
-        <!-- Project 2 -->
-        <div class="reveal-up delay-100 glass-card project-card p-8 rounded-2xl cursor-pointer group">
-          <div class="flex items-center justify-between mb-4">
-            <span class="px-3 py-1 bg-gray-700/50 rounded-full text-xs text-white font-mono">🔐 3 networks secured</span>
-            <i class="fas fa-chevron-right icon-animate text-gray-500 group-hover:text-blue-400 transition-colors"></i>
-          </div>
-          <h3 class="text-xl font-semibold mb-2 bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">Click to Pay enrollment — Thales D1</h3>
-          <p class="text-gray-400 leading-relaxed mb-6">PAN handling and network enrollment via Thales D1: JWE encryption (ECDH-ES, RFC 7516) for compliance with payment networks, batch CSV/JSON processing, and RSA-authenticated SFTP transfer.</p>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 bg-gray-700/50 rounded-full text-xs font-mono">PAN input</span>
-            <span class="text-gray-600">→</span>
-            <span class="px-3 py-1 bg-gray-700/50 rounded-full text-xs font-mono">JWE encryption</span>
-            <span class="text-gray-600">→</span>
-            <span class="px-3 py-1 bg-gray-700/50 rounded-full text-xs font-mono">RSA-auth SFTP</span>
-            <span class="text-gray-600">→</span>
-            <span class="px-3 py-1 bg-gray-700/50 rounded-full text-xs font-mono">Network enrollment</span>
-          </div>
-        </div>
-
-        <!-- Project 3 -->
-        <div class="reveal-up delay-200 glass-card project-card p-8 rounded-2xl cursor-pointer group">
-          <div class="flex items-center justify-between mb-4">
-            <span class="px-3 py-1 bg-gray-700/50 rounded-full text-xs text-white font-mono">🔄 CDC streaming pipeline</span>
-            <i class="fas fa-chevron-right icon-animate text-gray-500 group-hover:text-blue-400 transition-colors"></i>
-          </div>
-          <h3 class="text-xl font-semibold mb-2 bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">CDC streaming pipeline with Quarkus/Mutiny</h3>
-          <p class="text-gray-400 leading-relaxed mb-6">Implemented a Debezium/Kafka CDC pipeline on reactive Quarkus/Mutiny to stream database changes for near real-time data synchronization and dashboards.</p>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 bg-gray-700/50 rounded-full text-xs font-mono">Core Banking DB</span>
-            <span class="text-gray-600">→</span>
-            <span class="px-3 py-1 bg-gray-700/50 rounded-full text-xs font-mono">Debezium CDC</span>
-            <span class="text-gray-600">→</span>
-            <span class="px-3 py-1 bg-gray-700/50 rounded-full text-xs font-mono">Kafka stream</span>
-            <span class="text-gray-600">→</span>
-            <span class="px-3 py-1 bg-gray-700/50 rounded-full text-xs font-mono">Quarkus Mutiny</span>
-            <span class="text-gray-600">→</span>
-            <span class="px-3 py-1 bg-gray-700/50 rounded-full text-xs font-mono">Oracle denorm.</span>
-          </div>
-        </div>
-
-        <!-- Project 4 -->
-        <div class="reveal-up delay-300 glass-card project-card p-8 rounded-2xl cursor-pointer group">
-          <div class="flex items-center justify-between mb-4">
-            <span class="px-3 py-1 bg-gray-700/50 rounded-full text-xs text-white font-mono">💰 0.15% / txn automated</span>
-            <i class="fas fa-chevron-right icon-animate text-gray-500 group-hover:text-blue-400 transition-colors"></i>
-          </div>
-          <h3 class="text-xl font-semibold mb-2 bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">Interbank payments — SAP billing</h3>
-          <p class="text-gray-400 leading-relaxed mb-6">Part of the interbank payments ecosystem orchestrated on Apache Camel: each ACH transaction is reconciled and a 0.15% fee is calculated and automatically billed to SAP.</p>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 bg-gray-700/50 rounded-full text-xs font-mono">ACH transaction</span>
-            <span class="text-gray-600">→</span>
-            <span class="px-3 py-1 bg-gray-700/50 rounded-full text-xs font-mono">Camel orchestration</span>
-            <span class="text-gray-600">→</span>
-            <span class="px-3 py-1 bg-gray-700/50 rounded-full text-xs font-mono">0.15% fee calc</span>
-            <span class="text-gray-600">→</span>
-            <span class="px-3 py-1 bg-gray-700/50 rounded-full text-xs font-mono">SAP billing feed</span>
-          </div>
-        </div>
+  <footer id="contact" class="contact">
+    <div class="wrap">
+      <h2>Get in touch</h2>
+      <p>Open to remote Senior Backend Engineer roles. Based in Santo Domingo, Dominican Republic (UTC−4).</p>
+      <a class="button" href="mailto:theleand3000@gmail.com">Email me <span aria-hidden="true">↗</span></a>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/leandro-toledano-4abb041bb">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/Leand3k">GitHub <span aria-hidden="true">↗</span></a>
+        <a class="back-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
       </div>
-    </div>
-  </section>
-
-  <!-- Stack Section -->
-  <section id="stack" class="py-24 relative">
-    <div class="container mx-auto px-6 max-w-5xl">
-      <div class="section-separator mb-12">
-        <span>04</span>
-        <span>Stack, by category</span>
-      </div>
-
-      <p class="reveal-up mb-12 text-gray-400">34 technologies in active use — real count per category.</p>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Category 1 -->
-        <div class="reveal-up delay-0 glass-card stack-category p-6 rounded-2xl">
-          <h3 class="text-lg font-semibold mb-4 text-white">Payments, security & architecture</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="stack-tag bg-blue-500/10 border border-blue-500/20 hover:border-blue-400 cursor-pointer transition-all">Payment Tokenization</span>
-            <span class="stack-tag bg-purple-500/10 border border-purple-500/20 hover:border-purple-400 cursor-pointer transition-all">Thales D1 / JWE</span>
-            <span class="stack-tag bg-pink-500/10 border border-pink-500/20 hover:border-pink-400 cursor-pointer transition-all">RSA Auth Manager</span>
-            <span class="stack-tag bg-indigo-500/10 border border-indigo-500/20 hover:border-indigo-400 cursor-pointer transition-all">BeyondTrust PAM</span>
-            <span class="stack-tag bg-blue-500/10 border border-blue-500/20 hover:border-blue-400 cursor-pointer transition-all">mTLS</span>
-            <span class="stack-tag bg-purple-500/10 border border-purple-500/20 hover:border-purple-400 cursor-pointer transition-all">Microservices</span>
-            <span class="stack-tag bg-blue-500/10 border border-blue-500/20 hover:border-blue-400 cursor-pointer transition-all">REST API Design</span>
-          </div>
-        </div>
-
-        <!-- Category 2 -->
-        <div class="reveal-up delay-100 glass-card stack-category p-6 rounded-2xl">
-          <h3 class="text-lg font-semibold mb-4 text-white">Frameworks & reactive</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="stack-tag bg-blue-500/10 border border-blue-500/20 hover:border-blue-400 cursor-pointer transition-all">Quarkus</span>
-            <span class="stack-tag bg-purple-500/10 border border-purple-500/20 hover:border-purple-400 cursor-pointer transition-all">Spring Boot</span>
-            <span class="stack-tag bg-indigo-500/10 border border-indigo-500/20 hover:border-indigo-400 cursor-pointer transition-all">Node.js/Express.js</span>
-            <span class="stack-tag bg-blue-500/10 border border-blue-500/20 hover:border-blue-400 cursor-pointer transition-all">Hibernate Reactive</span>
-            <span class="stack-tag bg-purple-500/10 border border-purple-500/20 hover:border-purple-400 cursor-pointer transition-all">Mutiny</span>
-            <span class="stack-tag bg-pink-500/10 border border-pink-500/20 hover:border-pink-400 cursor-pointer transition-all">JMH</span>
-          </div>
-        </div>
-
-        <!-- Category 3 -->
-        <div class="reveal-up delay-200 glass-card stack-category p-6 rounded-2xl">
-          <h3 class="text-lg font-semibold mb-4 text-white">Cloud & DevOps</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="stack-tag bg-blue-500/10 border border-blue-500/20 hover:border-blue-400 cursor-pointer transition-all">GCP</span>
-            <span class="stack-tag bg-purple-500/10 border border-purple-500/20 hover:border-purple-400 cursor-pointer transition-all">OpenShift</span>
-            <span class="stack-tag bg-indigo-500/10 border border-indigo-500/20 hover:border-indigo-400 cursor-pointer transition-all">Kubernetes</span>
-            <span class="stack-tag bg-blue-500/10 border border-blue-500/20 hover:border-blue-400 cursor-pointer transition-all">Docker</span>
-            <span class="stack-tag bg-purple-500/10 border border-purple-500/20 hover:border-purple-400 cursor-pointer transition-all">CI/CD</span>
-            <span class="stack-tag bg-indigo-500/10 border border-indigo-500/20 hover:border-indigo-400 cursor-pointer transition-all">Git</span>
-          </div>
-        </div>
-
-        <!-- Category 4 -->
-        <div class="reveal-up delay-300 glass-card stack-category p-6 rounded-2xl">
-          <h3 class="text-lg font-semibold mb-4 text-white">Messaging & integration</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="stack-tag bg-blue-500/10 border border-blue-500/20 hover:border-blue-400 cursor-pointer transition-all">Apache Kafka</span>
-            <span class="stack-tag bg-purple-500/10 border border-purple-500/20 hover:border-purple-400 cursor-pointer transition-all">Debezium (CDC)</span>
-            <span class="stack-tag bg-indigo-500/10 border border-indigo-500/20 hover:border-indigo-400 cursor-pointer transition-all">IBM MQ</span>
-            <span class="stack-tag bg-blue-500/10 border border-blue-500/20 hover:border-blue-400 cursor-pointer transition-all">Apache Camel</span>
-            <span class="stack-tag bg-purple-500/10 border border-purple-500/20 hover:border-purple-400 cursor-pointer transition-all">JMS</span>
-          </div>
-        </div>
-
-        <!-- Category 5 -->
-        <div class="reveal-up delay-500 glass-card stack-category p-6 rounded-2xl">
-          <h3 class="text-lg font-semibold mb-4 text-white">Databases</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="stack-tag bg-blue-500/10 border border-blue-500/20 hover:border-blue-400 cursor-pointer transition-all">PostgreSQL</span>
-            <span class="stack-tag bg-purple-500/10 border border-purple-500/20 hover:border-purple-400 cursor-pointer transition-all">Oracle</span>
-            <span class="stack-tag bg-indigo-500/10 border border-indigo-500/20 hover:border-indigo-400 cursor-pointer transition-all">SQL Server</span>
-            <span class="stack-tag bg-blue-500/10 border border-blue-500/20 hover:border-blue-400 cursor-pointer transition-all">MongoDB</span>
-            <span class="stack-tag bg-purple-500/10 border border-purple-500/20 hover:border-purple-400 cursor-pointer transition-all">MariaDB</span>
-          </div>
-        </div>
-
-        <!-- Category 6 -->
-        <div class="reveal-up delay-600 glass-card stack-category p-6 rounded-2xl">
-          <h3 class="text-lg font-semibold mb-4 text-white">Languages</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="stack-tag bg-blue-500/10 border border-blue-500/20 hover:border-blue-400 cursor-pointer transition-all">Java</span>
-            <span class="stack-tag bg-purple-500/10 border border-purple-500/20 hover:border-purple-400 cursor-pointer transition-all">Python</span>
-            <span class="stack-tag bg-indigo-500/10 border border-indigo-500/20 hover:border-indigo-400 cursor-pointer transition-all">JavaScript</span>
-            <span class="stack-tag bg-blue-500/10 border border-blue-500/20 hover:border-blue-400 cursor-pointer transition-all">SQL</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer id="contact" class="py-24 bg-gradient-to-t from-black to-transparent text-center relative overflow-hidden">
-    <div class="container mx-auto px-6 max-w-4xl relative z-10">
-      <h2 class="reveal-up text-4xl md:text-5xl font-bold mb-6">Let's talk backend.</h2>
-      
-      <p class="reveal-up delay-100 max-w-xl mx-auto text-gray-400 leading-relaxed mb-12">
-        Open to remote Senior Backend Engineer roles on distributed, 
-        event-driven systems teams. Based in Santo Domingo (GMT-4).
-      </p>
-
-      <div class="reveal-up delay-200 flex justify-center gap-4 flex-wrap mb-16">
-        <a href="mailto:theleand3000@gmail.com" class="btn-glow-primary bg-gradient-to-r from-blue-500 to-purple-600 text-white font-medium px-8 py-3 rounded-full text-sm hover:border-white/30">
-          theleand3000@gmail.com
-        </a>
-        <a href="https://www.linkedin.com/in/leandro-toledano-4abb041bb" target="_blank" rel="noopener" class="glass-card px-8 py-3 rounded-full text-sm font-medium hover:border-white/30 flex items-center gap-2">
-          <i class="fab fa-linkedin mr-2 text-blue-400"></i> linkedin.com/in/leandro-toledano
-        </a>
-        <a href="https://github.com/Leand3k" target="_blank" rel="noopener" class="glass-card px-8 py-3 rounded-full text-sm font-medium hover:border-white/30 flex items-center gap-2">
-          github.com/Leand3k
-        </a>
-      </div>
-
-      <!-- Glass Seal -->
-      <div class="reveal-up delay-300 seal-glass border-4 border-blue-500/50 rounded-full p-8 transform rotate-[-6deg] mb-16 mx-auto max-w-[280px]">
-        <div class="seal-inner text-center">
-          <div class="text-sm font-mono text-white leading-tight">INTEC<br />2018–2022</div>
-          <div class="text-xs font-mono text-blue-400 mt-2">GPA 3.6/4.0 · GCP Cert</div>
-        </div>
-      </div>
-
-      <p class="reveal-up delay-500 text-sm font-mono text-gray-600">© 2026 Leandro Toledano</p>
     </div>
   </footer>
-
-<script>
-  const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-  };
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('active');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, observerOptions);
-
-  document.querySelectorAll('.reveal-up').forEach(el => {
-    observer.observe(el);
-  });
-
-  setTimeout(() => {
-    document.querySelectorAll('.nav-link-enter').forEach((el, i) => {
-      setTimeout(() => {
-        el.classList.add('active');
-      }, 200 * i);
-    });
-  }, 100);
-
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-      e.preventDefault();
-      const target = document.querySelector(this.getAttribute('href'));
-      if (target) {
-        target.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start'
-        });
-      }
-    });
-  });
-</script>
-
 </body>
 </html>
