@@ -1,16 +1,16 @@
 :root {
   color-scheme: light;
-  --hero: #162db9;
+  --hero: #192824;
   --hero-text: #f5f7ff;
-  --hero-muted: #dbe3ff;
-  --base: #f7f8ff;
-  --surface: #eef1ff;
+  --hero-muted: #dae6d9;
+  --base: #fbfaf5;
+  --surface: #f0f2e9;
   --raised: #e2e8ff;
-  --text: #111b43;
-  --muted: #435075;
-  --accent: #233dc8;
+  --text: #192824;
+  --muted: #44584f;
+  --accent: #176445;
   --emphasis: #293c79;
-  --line: #ccd4f2;
+  --line: #c9d1c3;
   --body: 1rem;
   --small: .875rem;
   --heading: clamp(1.7rem, 3.5vw, 3rem);
@@ -283,7 +283,7 @@ button { color: inherit; }
   min-height: 4.5rem;
   padding-block: .9rem;
   border-top: 1px solid var(--line);
-  background: #e4eaff;
+  background: #e6ede3;
 }
 
 .flow-detail p { display: flex; flex-wrap: wrap; column-gap: .65rem; color: var(--muted); }
@@ -350,4 +350,19 @@ button { color: inherit; }
   .hero h1, .flow.is-playing li.sending .connector::after { animation: none; }
   .button, .run, .stage-symbol { transition: none; }
   .button:hover { transform: none; }
+}
+
+.hero { text-align: left; }
+.hero-inner { justify-items: start; padding-block: clamp(3rem, 6vw, 6rem); }
+.hero h1 { font-size: clamp(3.6rem, 8vw, 8rem); }
+.hero h1 em { font-family: Georgia, serif; font-weight: 400; color: #d9fa83; }
+.hero-art { inset: 0 -5% 0 45%; height: auto; mask-image: linear-gradient(90deg, transparent, black 30%); background: radial-gradient(ellipse, #334e3d, transparent 70%); }
+.hero .button { background: #d9fa83; }
+.project-index { gap: 1rem; border: 0; }
+.project-index article, .project-index article:first-child, .project-index article:last-child { padding: clamp(1.3rem, 3vw, 2.5rem); background: #e4edd9; border: 0; }
+.project-index article:nth-child(2) { background: #fae2c8; }
+.project-index article:last-child { background: #dbebef; }
+.project-index h3 { font: 500 clamp(1.55rem, 3vw, 2.7rem)/1.04 Georgia, serif; margin-bottom: 1rem; }
+@media (max-width: 48rem) {
+  .hero-art { inset: 0 -30% 0 30%; opacity: .19; }
 }

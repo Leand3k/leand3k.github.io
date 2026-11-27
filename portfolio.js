@@ -200,7 +200,7 @@ function setupNetwork() {
       context.beginPath();
       context.moveTo(...points[0]);
       points.slice(1).forEach(([x, y]) => context.lineTo(x, y));
-      context.strokeStyle = index % 3 === 0 ? "#d1deffa6" : "#869dff95";
+      context.strokeStyle = index % 3 === 0 ? "#d1e8ada6" : "#b5cf9295";
       context.lineWidth = index % 3 === 0 ? 1.6 : 1;
       context.stroke();
 
@@ -213,14 +213,14 @@ function setupNetwork() {
     context.save();
     context.translate(coreX, coreY);
     context.rotate(Math.PI / 4);
-    context.fillStyle = "#1c39cb";
+    context.fillStyle = "#344e40";
     context.fillRect(-35, -35, 70, 70);
     context.strokeStyle = "#f1f4ffe0";
     context.lineWidth = 1.5;
     context.strokeRect(-36, -36, 72, 72);
     context.strokeStyle = "#b4c5ff93";
     context.strokeRect(-52, -52, 104, 104);
-    context.fillStyle = "#dce5ff";
+    context.fillStyle = "#dcfa89";
     context.fillRect(-12, -12, 24, 24);
     context.restore();
 
@@ -236,7 +236,7 @@ function setupNetwork() {
       const y = segment.y + segment.dy * progress;
       context.beginPath();
       context.arc(x, y, index % 3 === 0 ? 3.1 : 2.3, 0, Math.PI * 2);
-      context.fillStyle = index % 3 === 0 ? "#fff" : "#dce5ff";
+      context.fillStyle = index % 3 === 0 ? "#fff" : "#dcfa89";
       context.shadowColor = context.fillStyle;
       context.shadowBlur = 10;
       context.fill();
